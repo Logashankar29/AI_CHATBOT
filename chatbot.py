@@ -24,7 +24,8 @@ SYNONYMS = {
     "examination": {"exam", "exams", "test", "timetable", "schedule", "result", "marks", "date", "dates"},
     "attendance": {"present", "absent", "percentage", "attend"},
     "scholarship": {"scholarships", "financial", "aid", "stipend", "fee-waiver"},
-    "department": {"branch", "program", "programme", "degree", "btech", "course"},
+    "department": {"branch", "branches", "stream", "streams"},
+    "course": {"courses", "degree", "degrees", "program", "programs", "programme", "programmes", "btech"},
     "library": {"books", "borrow", "reading", "study", "issue"},
     "facilities": {"amenities", "infrastructure", "services"},
     "helpdesk": {"help", "support", "assistance", "problem", "issue", "complaint", "technical"},
@@ -69,6 +70,8 @@ def retrieve_faqs(question, faqs, limit=4):
         weight = lambda tokens: sum(1 + log((n + 1) / (df[t] + 1)) for t in q_tokens & tokens)
         q_hit, c_hit, a_hit = weight(qt), weight(ct), weight(at)
         score = (0.78 * q_hit + 0.17 * c_hit + 0.05 * a_hit) / total if total else 0
+        if "course" in q_tokens and "course" in qt:
+            score += 0.30
         q_norm = re.sub(r"[^a-z0-9 ]", " ", str(question).lower()).strip()
         f_norm = re.sub(r"[^a-z0-9 ]", " ", str(faq.get("question", "")).lower()).strip()
         if q_norm and (q_norm in f_norm or f_norm in q_norm):
@@ -79,7 +82,7 @@ def retrieve_faqs(question, faqs, limit=4):
 
 def _unknown_topic_reply(question):
     tokens = tokenize(question)
-    if tokens & {"faculty", "department", "staff", "teacher", "professor", "hod", "lecturer"}:
+    if tokens & {"faculty", "staff", "teacher", "professor", "hod", "lecturer"}:
         return ("I don't yet have faculty profiles or faculty contact details in the KEC knowledge base. "
                 "Which department are you asking about (for example, AIDS, CSE, ECE or Mechanical)? "
                 "I can answer once reliable department or faculty information is added.",
