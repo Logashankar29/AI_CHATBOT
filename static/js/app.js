@@ -1,0 +1,1 @@
+const toggle=document.getElementById("menuToggle");if(toggle)toggle.onclick=()=>document.getElementById("sidebar").classList.toggle("open");document.querySelectorAll("[data-ask]").forEach(a=>a.addEventListener("click",()=>sessionStorage.setItem("kec_question",a.dataset.ask)));

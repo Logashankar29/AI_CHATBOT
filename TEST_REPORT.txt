@@ -1,0 +1,17 @@
+KEC CONNECT – AUTOMATED TEST REPORT
+========================================
+
+[PASS] SQLite database initializes — 19 FAQ entries
+[PASS] Accommodation synonym — Yes. KEC provides separate hostels for boys and girls. Refer to the official college website for accommodation details.
+[PASS] Hostel room wording — Yes. KEC provides separate hostels for boys and girls. Refer to the official college website for accommodation details.
+[PASS] College location — Kongu Engineering College is located at Perundurai Railway Station Road, Thoppupalayam, Perundurai, Erode - 638060, Tami
+[PASS] Exam timetable — Check the official student portal or department notice board for the latest exam timetable.
+[PASS] Office phone number — The administration and reception contact numbers are 04294-226555, 04294-226666 and 04294-226500.
+[PASS] Help desk contact — Contact the KEC Help Desk at helpdesk@kongu.edu or 9488644390.
+[PASS] Unknown query uses fallback — I couldn't find an FAQ entry that confidently answers this question. Please try a different wording or contact the relev
+[PASS] Python syntax: app.py
+[PASS] Python syntax: database.py
+[PASS] Python syntax: chatbot.py
+
+Total: 11/11 passed.
+Note: Flask is listed in requirements.txt but could not be installed in this offline build environment. Therefore Flask route/browser smoke tests were not run here. Run the project locally and complete manual browser testing.

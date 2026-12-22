@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusAI | Student Query Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="app-shell">
+<aside class="sidebar"><div class="brand"><div class="brand-mark">✦</div><div><strong>CampusAI</strong><span>STUDENT ASSISTANT</span></div></div>
+<button class="new-chat" id="newChatBtn">＋ New conversation</button><div class="side-label">QUICK TOPICS</div>
+<button class="topic" data-question="Where can I find the exam timetable?">▦　Exam timetable</button>
+<button class="topic" data-question="How do I check attendance?">◷　Attendance</button>
+<button class="topic" data-question="How can I get a bonafide certificate?">▤　Certificates</button>
+<button class="topic" data-question="Who should I contact for department questions?">♧　Departments</button>
+<div class="sidebar-bottom"><i></i> Assistant is online</div></aside>
+<main class="main"><header class="topbar"><div><p class="eyebrow">YOUR CAMPUS, SIMPLIFIED</p><h1>Student Query Assistant</h1></div><div><span class="online">● Online</span><button id="clearBtn" class="clear-btn">Clear chat</button></div></header>
+<section class="chat-area"><div class="welcome" id="welcome"><div class="welcome-icon">✦</div><p class="eyebrow">WELCOME TO CAMPUSAI</p>
+<h2>How can I help you<br><em>today?</em></h2><p class="welcome-copy">Ask me about exams, attendance, departments, certificates and other college-related information.</p>
+<div class="suggestions">
+<button class="suggestion" data-question="Where can I find the exam timetable?"><b>▦　Exam timetable</b><small>Find exam schedule information</small></button>
+<button class="suggestion" data-question="How do I check attendance?"><b>◷　Attendance</b><small>Understand attendance procedures</small></button>
+<button class="suggestion" data-question="How can I get a bonafide certificate?"><b>▤　Certificates</b><small>Learn application procedures</small></button>
+</div></div><div class="messages" id="messages" aria-live="polite"></div></section>
+<footer class="composer-wrap"><form id="chatForm" class="composer"><textarea id="messageInput" rows="1" placeholder="Ask anything about your college..." maxlength="1000"></textarea><button type="submit" id="sendBtn">↑</button></form>
+<p class="disclaimer">CampusAI can make mistakes. Verify important information with your college office.</p></footer></main></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

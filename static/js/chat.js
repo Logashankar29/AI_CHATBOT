@@ -1,0 +1,12 @@
+const form=document.getElementById("chatForm"),input=document.getElementById("messageInput"),box=document.getElementById("chatMessages"),welcome=document.getElementById("chatWelcome"),send=document.getElementById("sendBtn");function add(role,text,source=""){if(welcome)welcome.style.display="none";const row=document.createElement("div");row.className="msg "+role;const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.textContent=role==="user"?"You":"✧";row.appendChild(bubble);if(source){const s=document.createElement("small");s.className="source";s.textContent="Source · "+source;row.appendChild(s)}box.appendChild(row);box.scrollTop=box.scrollHeight}async function ask(q){q=q.trim();if(!q)return;add("user",q);input.value="";send.disabled=true;const wait=document.createElement("p");wait.className="loading";wait.textContent="Understanding your question and checking KEC information...";box.appendChild(wait);try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});const d=await r.json();wait.remove();if(!r.ok)throw Error(d.error);add("assistant",d.answer,d.source)}catch(e){wait.remove();add("assistant","Sorry, I couldn't process that question. "+e.message)}finally{send.disabled=false}}form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});document.querySelectorAll("[data-question]").forEach(b=>b.onclick=()=>ask(b.dataset.question));async function history(){try{const r=await fetch("/api/history"),items=await r.json();items.forEach(m=>add(m.role,m.content))}catch(e){}}history();const pre=sessionStorage.getItem("kec_question");if(pre){sessionStorage.removeItem("kec_question");ask(pre)}document.getElementById("clearChatBtn").onclick=async()=>{if(!confirm("Clear this conversation?"))return;await fetch("/api/clear",{method:"POST"});box.querySelectorAll(".msg,.loading").forEach(x=>x.remove());if(welcome)welcome.style.display="block"};
+const exitChatButton=document.getElementById("exitChatBtn");
+if(exitChatButton){
+  exitChatButton.addEventListener("click",async()=>{
+    if(!confirm("End this chat and clear the current conversation?"))return;
+    try{await fetch("/api/clear",{method:"POST"});}catch(e){}
+    box.querySelectorAll(".msg,.loading").forEach(x=>x.remove());
+    if(welcome)welcome.style.display="block";
+    input.value="";
+    input.focus();
+  });
+}
